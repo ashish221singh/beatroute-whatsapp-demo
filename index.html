@@ -233,16 +233,6 @@ const messages = [
 
   {type:'date', text:'17 July 2026'},
 
-  {type:'in', art:'paint',
-   title:'Paint Big, Win Big',
-   text:'Buy **₹50,000 of GlossPro Emulsion** and get **8% back as a credit note**.',
-   buttons:[btn('View Scheme')], time:'11:02 am'},
-
-  {type:'in', art:'tiles',
-   title:'Tile Trailblazer',
-   text:'Sell **2,000 sq.ft of DuraShine Vitrified tiles** and unlock a **free consignment worth ₹5,000**.',
-   buttons:[btn('View Scheme')], time:'11:02 am'},
-
   {type:'in', art:'plywood',
    title:'Plywood Power Week',
    text:'Buy **100 sheets of AquaGuard MR Ply** and earn **₹3,000 credit**.\nOffer ends this Sunday! ⏳',
@@ -325,7 +315,7 @@ const messages = [
 
   {type:'in', art:'festive',
    title:'Independence Freedom Sale',
-   text:'Flat **7% credit note** on all orders above **₹1,00,000**, from 12–16 Aug 2026. 🎊',
+   text:'Flat **3% credit note** on all orders above **₹1,00,000**, from 12–16 Aug 2026. 🎊',
    buttons:[btn('View Scheme')], time:'10:12 am'},
 
   {type:'date', text:'Today'},
@@ -337,7 +327,7 @@ const messages = [
 
   {type:'in', art:'waterproof',
    title:'Monsoon Waterproofing Combo',
-   text:'Buy **ShieldWaterproof + AquaGuard Ply** together and get a **₹2,500 credit note**. 💧',
+   text:'Buy **ShieldWaterproof + AquaGuard Ply** together for **₹1,00,000** and get a **₹2,500 credit note**. 💧',
    buttons:[btn('View Scheme')], time:'9:06 am'},
 ];
 
@@ -456,7 +446,7 @@ requestAnimationFrame(()=>{ chat.scrollTop = chat.scrollHeight; });
       return [M('**📦 Your Recent Orders**\n\n• **ORD-9910** · ₹1,00,000 · Delivered ✅\n• **ORD-10022** · ₹1,00,000 · Delivered ✅\n• **ORD-10105** · ₹64,500 · In transit 🚚', [btn('View All Orders')])];
 
     if(t==='3' || t.includes('scheme') || t.includes('offer') || t.includes('promo'))
-      return [M('**🎯 Active Schemes**\n\n• **Monsoon Cement Bonanza** — 100 bags → 5 FREE\n• **TMT Steel Rush** — 5 MT → ₹2,000 credit\n• **Paint Big, Win Big** — ₹50k → 8% back\n• **Tile Trailblazer** — 2,000 sq.ft → ₹5,000\n• **Plywood Power Week** — 100 sheets → ₹3,000', [btn('View Schemes')])];
+      return [M('**🎯 Active Schemes**\n\n• **Monsoon Cement Bonanza** — 100 bags → 5 FREE\n• **TMT Steel Rush** — 5 MT → ₹2,000 credit\n• **Plywood Power Week** — 100 sheets → ₹3,000\n• **Waterproofing Combo** — ₹1,00,000 → ₹2,500 credit\n• **Independence Freedom Sale** — 3% above ₹1,00,000', [btn('View Schemes')])];
 
     if(t==='4' || t.includes('reward') || t.includes('credit'))
       return [M('**🎁 Your Rewards**\n\n• Credit notes: **₹4,000**\n• Free stock: **5 bags UltraStrong OPC 53**\n• Voucher: **₹500** (Spin & Win)\n\nRedeem on your next order.', [btn('View Rewards')])];
@@ -468,7 +458,7 @@ requestAnimationFrame(()=>{ chat.scrollTop = chat.scrollHeight; });
       return [M('**📈 Your Scheme Milestones**\n\n'+
         '**🧱 Monsoon Cement Bonanza**\nMilestone **2 of 3** · **78 / 100 bags**\nNext: 22 bags → **5 bags FREE**\n\n'+
         '**🏗️ TMT Steel Rush**\nMilestone **1 of 2** · **3.2 / 5 MT**\nNext: 1.8 MT → **₹2,000 credit**\n\n'+
-        '**🎨 Paint Big, Win Big**\nMilestone **1 of 2** · **₹32,000 / ₹50,000**\nNext: ₹18,000 → **8% credit note**',
+        '**🪵 Plywood Power Week**\nMilestone **1 of 2** · **64 / 100 sheets**\nNext: 36 sheets → **₹3,000 credit**',
         [btn('View All Milestones')])];
 
     if(t==='7' || t.includes('spin') || t.includes('win'))
