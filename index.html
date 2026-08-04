@@ -162,6 +162,20 @@
   .chip{white-space:nowrap;background:#fff;color:var(--link);border:1px solid #d6dee1;border-radius:16px;
     padding:7px 13px;font-size:12.8px;cursor:pointer;flex:0 0 auto;box-shadow:0 1px 0.5px rgba(0,0,0,.08);}
   .chip:active{transform:scale(.96);}
+
+  /* Add-to-Home-Screen / Fullscreen helper (browser-only, dismissible) */
+  .a2hs{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);z-index:60;
+    width:calc(100% - 26px);max-width:352px;
+    background:#111b21;color:#e9edef;border-radius:13px;padding:11px 12px 11px 14px;
+    box-shadow:0 10px 34px rgba(0,0,0,.45);display:none;align-items:center;gap:10px;
+    font-size:13px;line-height:1.4;}
+  .a2hs.show{display:flex;animation:a2hsIn .28s ease;}
+  @keyframes a2hsIn{from{opacity:0;transform:translate(-50%,12px);}to{opacity:1;transform:translate(-50%,0);}}
+  .a2hs .txt{flex:1;}
+  .a2hs b{color:#25d366;font-weight:600;}
+  .a2hs .fsbtn{background:#25d366;color:#053d24;border:none;border-radius:9px;
+    padding:8px 13px;font-weight:700;font-size:13px;cursor:pointer;flex:0 0 auto;font-family:inherit;}
+  .a2hs .x{color:#8696a0;cursor:pointer;flex:0 0 auto;font-size:20px;line-height:1;padding:0 2px;}
 </style>
 </head>
 <body>
@@ -204,6 +218,8 @@
       <svg id="sendicon" width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 15.5a3.5 3.5 0 0 0 3.5-3.5V6a3.5 3.5 0 0 0-7 0v6a3.5 3.5 0 0 0 3.5 3.5z"/><path d="M6 12a6 6 0 0 0 12 0M12 18v3" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg>
     </button>
   </div>
+
+  <div class="a2hs" id="a2hs"></div>
 </div>
 
 <script>
@@ -500,6 +516,43 @@ requestAnimationFrame(()=>{ chat.scrollTop = chat.scrollHeight; });
     if(!busy) presence.textContent = (Math.random() < 0.5) ? 'online' : '';
     setTimeout(presenceLoop, 3500 + Math.random()*6500);
   })();
+})();
+
+/* ============================================================
+   Fullscreen helper — a browser tab always shows the address bar.
+   True fullscreen = home-screen install (iOS) or Fullscreen API (Android).
+   ============================================================ */
+(function(){
+  const el = document.getElementById('a2hs');
+  const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  const ua = navigator.userAgent || '';
+  const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+  const isMobile = isIOS || /Android/i.test(ua);
+  const root = document.documentElement;
+  const canFS = !isIOS && !!(root.requestFullscreen || root.webkitRequestFullscreen);
+
+  if(standalone || !isMobile) return;                       // already fullscreen, or on desktop
+  try{ if(localStorage.getItem('a2hs_dismissed')==='1') return; }catch(e){}
+
+  if(canFS){
+    el.innerHTML = '<span class="txt">Tap for a <b>fullscreen</b> demo</span>'+
+      '<button class="fsbtn" id="fsbtn">Fullscreen</button>'+
+      '<span class="x" id="a2hsx">&times;</span>';
+  } else {                                                  // iOS Safari
+    el.innerHTML = '<span class="txt">For fullscreen, tap <b>Share</b> then <b>“Add to Home Screen”</b></span>'+
+      '<span class="x" id="a2hsx">&times;</span>';
+  }
+
+  setTimeout(()=>el.classList.add('show'), 800);
+
+  const dismiss = ()=>{ el.classList.remove('show'); try{localStorage.setItem('a2hs_dismissed','1');}catch(e){} };
+  const x = document.getElementById('a2hsx'); if(x) x.onclick = dismiss;
+  const fs = document.getElementById('fsbtn');
+  if(fs) fs.onclick = ()=>{
+    const req = root.requestFullscreen || root.webkitRequestFullscreen;
+    if(req){ const p = req.call(root); if(p&&p.catch) p.catch(()=>{}); }
+    el.classList.remove('show');
+  };
 })();
 </script>
 </body>
